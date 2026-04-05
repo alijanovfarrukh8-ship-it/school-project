@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школьный Проект: Здоровое Питание</title>
+
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        :root {
+            --neon: #2ecc71;
+            --blue: #3498db;
+            --dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            background: var(--dark);
+            color: #f1f5f9;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        section {
+            height: 100vh;
+            width: 100vw;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            color: var(--neon);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--neon);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-left: 5px solid var(--neon);
+            padding-left: 15px;
+        }
+
+        /* КАРТОЧКИ */
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--neon);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--blue);
+            margin-bottom: 5px;
+        }
+
+        /* НАВИГАЦИЯ (МЕНЮ) */
+        .nav-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 500px;
+            height: 60px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: bold;
+            opacity: 0.6;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            color: var(--neon);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* КНОПКА */
+        .btn {
+            background: var(--neon);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 900;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* ДЕКОР */
+        .bg-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: var(--neon);
+            filter: blur(150px);
+            opacity: 0.1;
+            z-index: -1;
+            top: 10%;
+            right: -100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- МЕНЮ -->
+    <nav class="nav-bar">
+        <a href="#intro" class="nav-item active">ПРИВЕТ</a>
+        <a href="#theory" class="nav-item">ОСНОВЫ</a>
+        <a href="#vitamins" class="nav-item">ВИТАМИНЫ</a>
+        <a href="#summary" class="nav-item">ВЫВОД</a>
+    </nav>
+
+    <!-- СЕКЦИЯ 1: ВВЕДЕНИЕ -->
+    <section id="intro">
+        <p style="color: var(--neon); font-weight: bold;">Школьный проект</p>
+        <h1>ЗДОРОВОЕ<br>ПИТАНИЕ</h1>
+        <p style="margin-bottom: 25px; opacity: 0.8;">Почему то, что мы едим, определяет наше будущее? Разберемся в
+            основах нутрициологии.</p>
+        <a href="#theory" class="btn">ИССЛЕДОВАТЬ</a>
+    </section>
+
+    <!-- СЕКЦИЯ 2: ОСНОВЫ (БЖУ) -->
+    <section id="theory">
+        <h2>01. Энергия (БЖУ)</h2>
+        <div class="card">
+            <h3>Белки (Протеины)</h3>
+            <p>Строительный материал для мышц и клеток. Источники: мясо, рыба, яйца, бобовые.</p>
+        </div>
+        <div class="card">
+            <h3>Жиры (Липиды)</h3>
+            <p>Важны для мозга и гормонов. Полезные жиры: авокадо, орехи, оливковое масло.</p>
+        </div>
+        <div class="card">
+            <h3>Углеводы</h3>
+            <p>Главный источник энергии. Выбирай сложные углеводы: крупы, овощи, фрукты.</p>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 3: ВИТАМИНЫ -->
+    <section id="vitamins">
+        <h2>02. Микроэлементы</h2>
+        <div class="card">
+            <h3>Витамин С</h3>
+            <p>Иммунитет и защита от вирусов. Содержится в цитрусовых и киви.</p>
+        </div>
+        <div class="card">
+            <h3>Витамин D</h3>
+            <p>Крепкие кости и хорошее настроение. Синтезируется под солнцем.</p>
+        </div>
+        <div class="card">
+            <h3>Железо и Магний</h3>
+            <p>Важны для крови и спокойствия нервной системы.</p>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 4: ПРАВИЛА И ВЫВОД -->
+    <section id="summary">
+        <h2>03. Золотые правила</h2>
+        <div class="card">
+            <p>1. Пейте чистую воду (1.5–2 литра в день).</p>
+        </div>
+        <div class="card">
+            <p>2. Минимум сахара и фастфуда.</p>
+        </div>
+        <div class="card">
+            <p>3. Соблюдайте режим: завтрак — это обязательно!</p>
+        </div>
+        <div class="card" style="border: 2px solid var(--neon); margin-top: 20px;">
+            <h3>ВЫВОД:</h3>
+            <p>Здоровье на 70% зависит от питания. Начни сегодня!</p>
+        </div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
+
+        // Плавная прокрутка для меню
+        document.querySelectorAll('.nav-item, .btn').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = item.getAttribute('href');
+                gsap.to(window, { duration: 1, scrollTo: target, ease: "power3.inOut" });
+
+                // Обновляем активный класс
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                if (item.classList.contains('nav-item')) item.classList.add('active');
+            });
+        });
+
+        // Анимация карточек при появлении
+        gsap.utils.toArray(".card").forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 95%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 30, opacity: 0, duration: 0.6
+            });
+        });
+
+        // Фоновое свечение (движение)
+        gsap.to(".bg-glow", {
+            x: -100, y: 100, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut"
+        });
+    </script>
+
+</body>
+
+</html>
